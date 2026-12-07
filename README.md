@@ -19,8 +19,8 @@ programming languages still in use, it offers several different dialects.
 
 There's this YouTuber I watch, jvscholz, in the education/productivity space. I
 found his repo and saw his dotfiles pinned at the top of his profile, and they
-are in Emacs Lisp. I was also watching his videos with headphones on while I was
-on my laptop and decided to give it a shot, not for any hype, just to understand
+are in Emacs Lisp. And when i found the repo i was also watching his videos
+on and so decided to give it a shot, not for any specific reason, but just to understand
 niche programming things. (There's a screenshot of his GitHub profile in this
 repo.)
 
