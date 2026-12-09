@@ -20,9 +20,8 @@ programming languages still in use, it offers several different dialects.
 There's this YouTuber I watch, jvscholz, in the education/productivity space. I
 found his repo and saw his dotfiles pinned at the top of his profile, and they
 are in Emacs Lisp. And when i found the repo i was also watching his videos
-on and so decided to give it a shot, not for any specific reason, but just to understand
-niche programming things. (There's a screenshot of his GitHub profile in this
-repo.)
+and so decided to give it a shot, not for any specific reason, but just to understand
+niche programming things.
 
 ![jvscholz's GitHub profile, with dotfiles pinned](assets/jvscholz-github.png)
 
