@@ -1,34 +1,20 @@
-# What is Lisp?
+# Learning Common Lisp
 
-My working notes for learning **Common Lisp** with SBCL. It started as a
-question ("what even is Lisp?") and turned into a notebook: short lessons, runnable
-exercises, and a catalogue of the mistakes I actually made.
+Notes and runnable exercises from learning Common Lisp with SBCL, including the
+mistakes, since that is the part most notes leave out.
 
 > **Read order:** `docs/00-setup.md` → `docs/01-functions.md` → `docs/02-lists.md`
 > → `docs/03-conditionals.md` → `docs/04-loops.md` → `docs/05-mistakes.md` →
 > `docs/06-math-exercise.md` → `docs/07-next-steps.md`.
 
-## Why I'm learning it
+## Why this exists
 
-A while back I watched [an interview](https://www.youtube.com/watch?v=gjZXFhABLXE)
-where Ahmad Mesto, a developer at SingularityNET, talked about **MeTTa**. The way
-he described it stuck with me: a language built on s-expressions, where code and
-data are the same thing, and where recursion is the normal way to think rather
-than a special technique. I had no idea what any of that meant at the time, but I
-wanted to.
+I'm learning Common Lisp to understand s-expressions and code-as-data properly,
+and because a lot of the config I use is written in older languages (Lua for
+nvim, and others) that I would rather read than copy.
 
-Then I found out that Lisp has been doing exactly that since 1958. MeTTa is a
-Lisp-flavoured language, so the ideas he was describing were not new at all, they
-were the oldest ideas in the family. That is what moved Lisp from "interesting
-curiosity" to "I should actually learn this".
-
-Later, and unconnected to that, there's this YouTuber I watch, jvscholz, in the
-education/productivity space. His dotfiles are pinned at the top of his profile
-and they are in Emacs Lisp. And when I found the repo I was also watching his
-videos and so decided to give it a shot, not for any specific reason, but just to
-understand niche programming things.
-
-![jvscholz's GitHub profile, with dotfiles pinned](assets/jvscholz-github.png)
+The longer story is on my portfolio.
+<!-- TODO: paste the portfolio post URL above once it is live -->
 
 ## What's in here
 
@@ -58,7 +44,7 @@ for f in exercises/*.lisp; do echo "=== $f"; sbcl --script "$f"; done
 code has to print it. This confused me for a long time; see
 [00-setup.md](docs/00-setup.md#the-repl-echoes-a-script-does-not).
 
-## The three ideas that unlock Lisp
+## Three things to know first
 
 1. **Everything is an atom or a list.** A list in code position means "call the
    first element with the rest as arguments". That's the whole syntax.
