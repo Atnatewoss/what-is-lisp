@@ -8,15 +8,27 @@ exercises, and a catalogue of the mistakes I actually made.
 > → `docs/03-conditionals.md` → `docs/04-loops.md` → `docs/05-mistakes.md` →
 > `docs/06-math-exercise.md` → `docs/07-next-steps.md`.
 
-![jvscholz's GitHub profile, with dotfiles pinned](assets/jvscholz-github.png)
-
 ## Why I'm learning it
 
-There's this YouTuber I watch, jvscholz, in the education/productivity space. I
-found his repo and saw his dotfiles pinned at the top of his profile, and they
-are in Emacs Lisp. And when I found the repo I was also watching his videos and
-so decided to give it a shot, not for any specific reason, but just to understand
-niche programming things.
+A while back I watched [an interview](https://www.youtube.com/watch?v=gjZXFhABLXE)
+where Ahmad Mesto, a developer at SingularityNET, talked about **MeTTa**. The way
+he described it stuck with me: a language built on s-expressions, where code and
+data are the same thing, and where recursion is the normal way to think rather
+than a special technique. I had no idea what any of that meant at the time, but I
+wanted to.
+
+Then I found out that Lisp has been doing exactly that since 1958. MeTTa is a
+Lisp-flavoured language, so the ideas he was describing were not new at all, they
+were the oldest ideas in the family. That is what moved Lisp from "interesting
+curiosity" to "I should actually learn this".
+
+Later, and unconnected to that, there's this YouTuber I watch, jvscholz, in the
+education/productivity space. His dotfiles are pinned at the top of his profile
+and they are in Emacs Lisp. And when I found the repo I was also watching his
+videos and so decided to give it a shot, not for any specific reason, but just to
+understand niche programming things.
+
+![jvscholz's GitHub profile, with dotfiles pinned](assets/jvscholz-github.png)
 
 ## What's in here
 
