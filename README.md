@@ -1,42 +1,70 @@
 # What is Lisp?
 
-Lisp is a family of programming languages known for fully parenthesized prefix
-notation, where code is written as s-expressions (see [S-expressions](#s-expressions)
-below) like `(f arg1 arg2 arg3)`. It was created in 1958 by John McCarthy and
-became especially popular for AI research.
+My working notes for learning **Common Lisp** with SBCL. It started as a
+question ("what even is Lisp?") and turned into a notebook: short lessons, runnable
+exercises, and a catalogue of the mistakes I actually made.
 
-Lisp (historically LISP, an abbreviation of "list processing") is a family of
-programming languages with a long history and distinctive, fully parenthesized
-prefix notation. Originally specified in the late 1950s, it is the second-oldest
-high-level programming language still in common use, after Fortran.
+> **Read order:** `docs/00-setup.md` → `docs/01-functions.md` → `docs/02-lists.md`
+> → `docs/03-conditionals.md` → `docs/04-loops.md` → `docs/05-mistakes.md` →
+> `docs/06-math-exercise.md` → `docs/07-next-steps.md`.
 
-LISP was founded on the mathematical theory of recursive functions (in which a
-function appears in its own definition). It is a functional programming language
-designed for easy manipulation of data strings, and as one of the oldest
-programming languages still in use, it offers several different dialects.
+![jvscholz's GitHub profile, with dotfiles pinned](assets/jvscholz-github.png)
 
 ## Why I'm learning it
 
 There's this YouTuber I watch, jvscholz, in the education/productivity space. I
 found his repo and saw his dotfiles pinned at the top of his profile, and they
-are in Emacs Lisp. And when i found the repo i was also watching his videos
-and so decided to give it a shot, not for any specific reason, but just to understand
+are in Emacs Lisp. And when I found the repo I was also watching his videos and
+so decided to give it a shot, not for any specific reason, but just to understand
 niche programming things.
 
-![jvscholz's GitHub profile, with dotfiles pinned](assets/jvscholz-github.png)
+## What's in here
 
-## S-expressions
+| Path | What it is |
+| --- | --- |
+| `docs/00-setup.md` | Install SBCL, REPL vs script, printing, how to exit |
+| `docs/01-functions.md` | `defun`, parameters, the last expression is the return, `let` |
+| `docs/02-lists.md` | Atoms vs lists, cons/car/cdr, dotted pairs, vectors |
+| `docs/03-conditionals.md` | `if`, `cond`, `when`, what counts as true |
+| `docs/04-loops.md` | `dotimes`, `dolist`, `loop`, `do` vs `collect` |
+| `docs/05-mistakes.md` | Every bug I hit, with the cause and the fix |
+| `docs/06-math-exercise.md` | The equation exercise that started all of this |
+| `docs/07-next-steps.md` | From exercises to a CLI tool or web app, and what's still missing |
+| `exercises/*.lisp` | Runnable files, graded from hello-world to the math equation |
 
-S-expressions are a notation for nested lists used to represent both code and
-data in programming, popularized by the Lisp language, where they use
-parentheses to denote tree structures with atoms and lists.
+## Running anything
 
-An S-expression (or symbolic expression, abbreviated as sexpr or sexp) is an
-expression in a like-named notation for nested list (tree-structured) data.
-S-expressions were invented for, and popularized by, the Lisp programming
-language.
+```sh
+sbcl                                   # open the REPL, type (exit) to leave
+sbcl --script exercises/01-functions.lisp   # run a file, then exit
 
-A tree representing the S-expression `(* 2 (+ 3 4))`:
+# run every exercise
+for f in exercises/*.lisp; do echo "=== $f"; sbcl --script "$f"; done
+```
+
+`--script` does **not** echo return values. If you want to see something, your
+code has to print it. This confused me for a long time; see
+[00-setup.md](docs/00-setup.md#the-repl-echoes-a-script-does-not).
+
+## The three ideas that unlock Lisp
+
+1. **Everything is an atom or a list.** A list in code position means "call the
+   first element with the rest as arguments". That's the whole syntax.
+2. **Only `nil` is false.** `0`, `""`, and `()` look falsy from JS but are true.
+   (`()` *is* `nil`, so it is the exception that proves the rule.)
+3. **Code is data.** `'(+ 1 2)` is a list of three things. `(+ 1 2)` is the same
+   list, evaluated. The quote is the only difference.
+
+## Background
+
+Lisp is a family of programming languages known for fully parenthesized prefix
+notation, where code is written as s-expressions like `(f arg1 arg2 arg3)`. It was
+created in 1958 by John McCarthy, is the second-oldest high-level programming
+language still in common use (after Fortran), and was founded on the mathematical
+theory of recursive functions.
+
+An s-expression is a notation for nested lists (tree-structured data). This tree
+is the expression `(* 2 (+ 3 4))`:
 
 ```text
         *
@@ -46,56 +74,29 @@ A tree representing the S-expression `(* 2 (+ 3 4))`:
         3   4
 ```
 
+Prefix notation makes the tree explicit: the operator comes first, then its
+subtrees. There is no precedence table to memorise, because the parentheses
+*are* the precedence.
+
 ## Dialects: which one?
 
-Lisp is a language family, not one single language. So yes, you can write code
-in Lisp, but you'll need to choose a specific dialect, much as "JavaScript" can
-mean the core language while React and Vue are libraries or frameworks built
-around it.
+"Lisp" is a language family, not one language, the way "JavaScript" can mean the
+core language while React and Vue are built on it. Pick a dialect first.
 
 - λ **Lisp**: the family of related languages. (No official logo; λ is the
   traditional shorthand.)
-- <img src="https://cdn.simpleicons.org/commonlisp/9CA3AF" width="16" height="16" alt=""> **[Common Lisp](https://common-lisp.net/)**: a specific, standardized, general-purpose Lisp language with many built-in features and an object system.
+- <img src="https://cdn.simpleicons.org/commonlisp/9CA3AF" width="16" height="16" alt=""> **[Common Lisp](https://common-lisp.net/)**: a specific, standardized, general-purpose Lisp with many built-in features and an object system. **This repo uses Common Lisp.**
 - λ **[Scheme](https://www.scheme.org/)**: a distinct, smaller Lisp dialect;
-  minimalist, emphasizing simplicity and tail-call optimization. (No logo of its
-  own either.)
+  minimalist, emphasizing simplicity and tail-call optimization.
 - <img src="https://cdn.simpleicons.org/clojure/5881D8" width="16" height="16" alt=""> **[Clojure](https://clojure.org/)**: a Lisp dialect that runs on the Java Virtual Machine.
-- <img src="https://cdn.simpleicons.org/gnuemacs/7F5AB6" width="16" height="16" alt=""> **[Emacs Lisp](https://www.gnu.org/software/emacs/)**: the language used to extend and customize the Emacs editor. It resembles Common Lisp but differs in important ways, including its history and default dynamic scoping.
-
-A useful way to think about it: "Lisp" is more like saying "the Lisp family"
-than naming one exact language. The dialects share ideas, including a
-distinctive parenthesized style, but differ in features and how they're used.
-If you're starting, pick a dialect first; Common Lisp, Scheme, and Clojure are
-reasonable options to explore.
-
-## Writing and running it
-
-Lisp is organized around expressions and functions. Every Lisp procedure is a
-function, and when called, it returns a data object as its value. It is also
-commonly referred to as "functions" even though they may have side effects.
-
-You'll need an implementation, the software that runs or compiles the dialect,
-just as you install a JavaScript runtime or use a browser. Libraries and
-frameworks can then provide additional tools, but they're not required to make
-Lisp code.
-
-Lisp code is written as parenthesized expressions, typically lists in which the
-first item is a function or operator and the rest are its arguments, such as
-`(+ 1 2)`. It is often developed interactively in a REPL, which reads, evaluates
-and prints each expression; like other languages, Lisp can also be saved in
-files, compiled, and run as a program.
-
-*So I think it works 1) in the terminal, and 2) as a script in a file that gets
-compiled and run.*
+- <img src="https://cdn.simpleicons.org/gnuemacs/7F5AB6" width="16" height="16" alt=""> **[Emacs Lisp](https://www.gnu.org/software/emacs/)**: the language used to extend and customize the Emacs editor. It resembles Common Lisp but differs in important ways, including default dynamic scoping.
 
 ## Alternatives
 
-Many languages support functional programming styles as alternatives to Lisp,
-including:
+Many languages support functional programming styles as alternatives to Lisp:
 
 - <img src="https://cdn.simpleicons.org/haskell/8D7EC4" width="16" height="16" alt=""> [Haskell](https://www.haskell.org/)
 - <img src="https://cdn.simpleicons.org/erlang/B3123C" width="16" height="16" alt=""> [Erlang](https://www.erlang.org/)
-- <img src="https://cdn.simpleicons.org/clojure/5881D8" width="16" height="16" alt=""> [Clojure](https://clojure.org/)
 - <img src="https://cdn.simpleicons.org/scala/DC322F" width="16" height="16" alt=""> [Scala](https://scala-lang.org/)
 - <img src="https://cdn.simpleicons.org/ocaml/EC6813" width="16" height="16" alt=""> [OCaml](https://ocaml.org/)
 - <img src="https://cdn.simpleicons.org/fsharp/378BBA" width="16" height="16" alt=""> [F#](https://fsharp.org/)
@@ -104,11 +105,21 @@ including:
 ## Resources
 
 - [Getting Started with Lisp](https://lisp-lang.org/learn/getting-started/)
+- [Practical Common Lisp](https://gigamonkeys.com/book/) (free online)
 - [Lisp: Implementation, History, and Lineage](https://languagelineage.org/language/lisp)
 - [The Roots of Lisp, by Paul Graham](http://paulgraham.com/rootsoflisp.html)
 
 ## Next steps
 
-- [ ] Install an implementation (SBCL for Common Lisp, or Guile for Scheme)
-- [ ] Evaluate `(+ 1 2)` in a REPL
+- [x] Install an implementation (SBCL)
+- [x] Evaluate `(+ 1 2)` in a REPL
+- [x] Functions, lists, conditionals, loops
+- [ ] Write the big equation from `docs/06-math-exercise.md` without help
 - [ ] Read chapter 1 of *Practical Common Lisp*
+- [ ] Write a "sum every number in a file" command-line tool
+- [ ] Serve a "hello world" page with Hunchentoot
+
+Still to learn before building real things: `defmacro` (where code-as-data pays
+off), `CLOS` (the object system), `handler-case` (error handling),
+`asdf`/Quicklisp (packaging and libraries), and `sb-ext:save-lisp-and-die` (compile
+to a standalone binary).
