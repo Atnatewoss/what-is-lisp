@@ -44,16 +44,6 @@ for f in exercises/*.lisp; do echo "=== $f"; sbcl --script "$f"; done
 code has to print it. This confused me for a long time; see
 [00-setup.md](docs/00-setup.md#the-repl-echoes-a-script-does-not).
 
-## Three things to know first
-
-1. **There is no list type.** A list is a chain of cons pairs ending in `nil`.
-   When a list sits in code position, the first element is the function and the
-   rest are arguments. That's the whole syntax.
-2. **Only `nil` is false.** `0` and `""` are true, and `()` is `nil`, so it is
-   false too.
-3. **Code is data.** `'(+ 1 2)` is a list of three things. `(+ 1 2)` is the same
-   list, evaluated. The quote is the only difference.
-
 ## Resources
 
 - [Getting Started with Lisp](https://lisp-lang.org/learn/getting-started/)
